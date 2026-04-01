@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유니티 장로교회 교적부</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f3ee;
+  --bg-card: #ffffff;
+  --bg-header: #2c3e50;
+  --bg-accent: #8b4513;
+  --text: #2c3e50;
+  --text-light: #6b7b8d;
+  --text-inverse: #ffffff;
+  --border: #d4cfc7;
+  --border-light: #e8e4dd;
+  --accent: #8b4513;
+  --accent-hover: #a0522d;
+  --accent-light: #f5ebe0;
+  --success: #27ae60;
+  --danger: #c0392b;
+  --danger-hover: #e74c3c;
+  --tag-bg: #eee8dc;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+  --radius: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  background: var(--bg-header);
+  color: var(--text-inverse);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-title .cross {
+  font-size: 28px;
+  color: var(--accent);
+  filter: brightness(1.6);
+}
+.header-title h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.header-title .sub {
+  font-size: 12px;
+  opacity: 0.7;
+  font-weight: 300;
+  margin-top: 2px;
+}
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary {
+  background: rgba(255,255,255,0.15);
+  color: var(--text-inverse);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.25); }
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn-outline:hover { background: var(--accent-light); }
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+.btn-danger:hover { background: var(--danger-hover); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-icon {
+  width: 32px; height: 32px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: transparent; border: 1px solid var(--border);
+  color: var(--text-light); cursor: pointer; transition: all 0.2s;
+}
+.btn-icon:hover { background: var(--accent-light); color: var(--accent); }
+
+/* Main Layout */
+.main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+/* Stats Bar */
+.stats-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  box-shadow: var(--shadow);
+  flex: 1;
+  min-width: 140px;
+  border-left: 3px solid var(--accent);
+}
+.stat-card .label { font-size: 11px; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-card .value { font-size: 24px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+/* Toolbar */
+.toolbar {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s;
+}
+.search-box input:focus { border-color: var(--accent); }
+.search-box .icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 14px;
+}
+.filter-select {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  background: white;
+  outline: none;
+  cursor: pointer;
+  min-width: 120px;
+}
+.filter-select:focus { border-color: var(--accent); }
+
+/* Table */
+.table-container {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.table-scroll { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead {
+  background: #3d4f5f;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+th:hover { background: #4a6075; }
+th .sort-arrow { margin-left: 4px; font-size: 10px; opacity: 0.6; }
+th.sorted .sort-arrow { opacity: 1; }
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+tr:hover td { background: #faf8f5; }
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--tag-bg);
+  color: var(--text);
+}
+.tag-장로 { background: #fde68a; color: #92400e; }
+.tag-집사 { background: #bfdbfe; color: #1e40af; }
+.tag-활동교인 { background: #bbf7d0; color: #166534; }
+.tag-비활동교인 { background: #e5e7eb; color: #4b5563; }
+.tag-비등록 { background: #fecaca; color: #991b1b; }
+.tag-세례 { background: #c4b5fd; color: #5b21b6; }
+.tag-입교 { background: #99f6e4; color: #115e59; }
+.tag-학습 { background: #fde68a; color: #92400e; }
+.tag-유아세례 { background: #fbcfe8; color: #9d174d; }
+
+.actions-cell {
+  display: flex;
+  gap: 4px;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--bg-card);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 780px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+.modal-body { padding: 24px; }
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 60px; }
+.form-section-title {
+  grid-column: 1 / -1;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-light);
+  color: var(--accent);
+}
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.checkbox-item input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--accent);
+}
+
+/* Directory Modal */
+.dir-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+
+/* Print */
+.print-area { display: none; }
+@media print {
+  body > *:not(.print-area) { display: none !important; }
+  .print-area {
+    display: block !important;
+    padding: 20px;
+  }
+  .print-area h2 {
+    font-family: 'Noto Serif KR', serif;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .print-area table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .print-area th, .print-area td {
+    border: 1px solid #333;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .print-area th { background: #ddd; font-weight: 600; }
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state p { font-size: 14px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .form-grid { grid-template-columns: 1fr; }
+  .stats-bar { flex-direction: column; }
+  .toolbar { flex-direction: column; }
+  .search-box { min-width: 100%; }
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-header);
+  color: white;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+  animation: fadeInUp 0.3s ease;
+  transition: opacity 0.3s;
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(10px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--border-light);
+}
+.pagination button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pagination button:hover { background: var(--accent-light); }
+.pagination button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.pagination button:disabled { opacity: 0.4; cursor: default; }
+.page-info { font-size: 12px; color: var(--text-light); }
+
+/* Data import/export */
+.file-input { display: none; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-title">
+      <span class="cross">✟</span>
+      <div>
+        <h1>유니티 장로교회 교적부</h1>
+        <div class="sub">Unity Presbyterian Church — Membership Registry</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openAddModal()">＋ 교인 등록</button>
+      <button class="btn btn-secondary" onclick="openDirectoryModal()">📋 디렉토리 출력</button>
+      <button class="btn btn-secondary" onclick="exportData()">💾 데이터 내보내기</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📂 데이터 가져오기</button>
+      <input type="file" id="importFile" class="file-input" accept=".json" onchange="importData(event)">
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+  <!-- Stats -->
+  <div class="stats-bar" id="statsBar"></div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="이름, 전화번호, 주소 등으로 검색..." oninput="renderTable()">
+    </div>
+    <select class="filter-select" id="filterPosition" onchange="renderTable()">
+      <option value="">직분 전체</option>
+      <option value="장로">장로</option>
+      <option value="집사">집사</option>
+      <option value="활동교인">활동교인</option>
+      <option value="비활동교인">비활동교인</option>
+      <option value="비등록 방문자">비등록 방문자</option>
+    </select>
+    <select class="filter-select" id="filterBaptism" onchange="renderTable()">
+      <option value="">세례 전체</option>
+      <option value="무">무</option>
+      <option value="유아세례">유아세례</option>
+      <option value="학습">학습</option>
+      <option value="입교">입교</option>
+      <option value="세례">세례</option>
+    </select>
+    <select class="filter-select" id="filterTraining" onchange="renderTable()">
+      <option value="">훈련과정 전체</option>
+      <option value="새가족 교육">새가족 교육</option>
+      <option value="영성훈련">영성훈련</option>
+      <option value="직제사역자 교육">직제사역자 교육</option>
+      <option value="PRS">PRS</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <div class="table-scroll">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</main>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">교인 등록</h2>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>이름 *</label>
+          <input type="text" id="f_name" required>
+        </div>
+        <div class="form-group">
+          <label>영문 이름</label>
+          <input type="text" id="f_nameEn" placeholder="English Name">
+        </div>
+        <div class="form-group">
+          <label>생년월일</label>
+          <input type="date" id="f_dob">
+        </div>
+        <div class="form-group">
+          <label>성별</label>
+          <select id="f_gender">
+            <option value="">선택</option>
+            <option value="남">남</option>
+            <option value="여">여</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>주소</label>
+          <input type="text" id="f_address" placeholder="주소를 입력하세요">
+        </div>
+        <div class="form-group">
+          <label>전화번호</label>
+          <input type="tel" id="f_phone" placeholder="000-000-0000">
+        </div>
+        <div class="form-group">
+          <label>이메일</label>
+          <input type="email" id="f_email" placeholder="example@email.com">
+        </div>
+
+        <div class="form-section-title">교회 정보</div>
+        <div class="form-group">
+          <label>직분</label>
+          <select id="f_position">
+            <option value="활동교인">활동교인</option>
+            <option value="장로">장로</option>
+            <option value="집사">집사</option>
+            <option value="비활동교인">비활동교인</option>
+            <option value="비등록 방문자">비등록 방문자</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>세례 구분</label>
+          <select id="f_baptism">
+            <option value="무">무</option>
+            <option value="유아세례">유아세례</option>
+            <option value="학습">학습</option>
+            <option value="입교">입교</option>
+            <option value="세례">세례</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>교회 등록일</label>
+          <input type="date" id="f_regDate">
+        </div>
+        <div class="form-group">
+          <label>가족 관계 / 가족 이름</label>
+          <input type="text" id="f_family" placeholder="예: 배우자-홍길동, 자녀-홍길순">
+        </div>
+        <div class="form-group full">
+          <label>사역 분야</label>
+          <input type="text" id="f_ministry" placeholder="예: 찬양팀, 주일학교 교사, 식당봉사 등">
+        </div>
+
+        <div class="form-section-title">훈련 프로그램 수료</div>
+        <div class="form-group full">
+          <div class="checkbox-group" id="trainingCheckboxes"></div>
+        </div>
+        <div class="form-group full">
+          <label>기타 훈련 (직접 입력)</label>
+          <input type="text" id="f_trainingOther" placeholder="추가 훈련 프로그램을 쉼표로 구분하여 입력">
+        </div>
+
+        <div class="form-section-title">비고</div>
+        <div class="form-group full">
+          <label>메모</label>
+          <textarea id="f_notes" placeholder="추가 사항을 기입하세요"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">취소</button>
+      <button class="btn btn-primary" onclick="saveMember()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Directory Modal -->
+<div class="modal-overlay" id="directoryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>디렉토리 출력 설정</h2>
+      <button class="btn-icon" onclick="closeDirectoryModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-light);margin-bottom:12px;">출력할 항목을 선택하세요. 현재 필터링된 교인 목록이 출력됩니다.</p>
+      <div class="dir-check-grid" id="dirColumns"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeDirectoryModal()">취소</button>
+      <button class="btn btn-primary" onclick="printDirectory()">🖨 인쇄 / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="detailTitle">교인 상세 정보</h2>
+      <button class="btn-icon" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeDetailModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print Area -->
+<div class="print-area" id="printArea"></div>
+
+<script>
+// ========== DATA ==========
+const STORAGE_KEY = 'unity_church_members';
+const DEFAULT_TRAININGS = ['새가족 교육', '영성훈련', '직제사역자 교육', 'PRS'];
+
+const COLUMNS = [
+  { key: 'name', label: '이름' },
+  { key: 'nameEn', label: '영문이름' },
+  { key: 'dob', label: '생년월일' },
+  { key: 'age', label: '나이' },
+  { key: 'gender', label: '성별' },
+  { key: 'address', label: '주소' },
+  { key: 'phone', label: '전화번호' },
+  { key: 'email', label: '이메일' },
+  { key: 'position', label: '직분' },
+  { key: 'baptism', label: '세례구분' },
+  { key: 'regDate', label: '등록일' },
+  { key: 'memberYears', label: '교인기간' },
+  { key: 'family', label: '가족관계' },
+  { key: 'ministry', label: '사역분야' },
+  { key: 'trainings', label: '훈련수료' },
+  { key: 'notes', label: '비고' },
+];
+
+let members = [];
+let editingId = null;
+let sortCol = 'name';
+let sortDir = 'asc';
+let currentPage = 1;
+const PAGE_SIZE = 20;
+
+// ========== INIT ==========
+function init() {
+  loadData();
+  buildTrainingCheckboxes();
+  renderStats();
+  renderTable();
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    members = raw ? JSON.parse(raw) : [];
+  } catch { members = []; }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+}
+
+// ========== UTILITIES ==========
+function generateId() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+}
+
+function calcAge(dob) {
+  if (!dob) return '';
+  const today = new Date();
+  const birth = new Date(dob);
+  let age = today.getFullYear() - birth.getFullYear();
+  const m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  return age;
+}
+
+function calcMemberYears(regDate) {
+  if (!regDate) return '';
+  const today = new Date();
+  const reg = new Date(regDate);
+  const diffMs = today - reg;
+  const years = Math.floor(diffMs / (365.25 * 24 * 60 * 60 * 1000));
+  const months = Math.floor((diffMs % (365.25 * 24 * 60 * 60 * 1000)) / (30.44 * 24 * 60 * 60 * 1000));
+  if (years > 0) return `${years}년 ${months}개월`;
+  return `${months}개월`;
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  return d;
+}
+
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2500);
+}
+
+// ========== TRAINING CHECKBOXES ==========
+function buildTrainingCheckboxes() {
+  const container = document.getElementById('trainingCheckboxes');
+  container.innerHTML = DEFAULT_TRAININGS.map(t =>
+    `<label class="checkbox-item"><input type="checkbox" value="${t}"> ${t}</label>`
+  ).join('');
+}
+
+function getSelectedTrainings() {
+  const checked = [...document.querySelectorAll('#trainingCheckboxes input:checked')].map(c => c.value);
+  const other = document.getElementById('f_trainingOther').value.trim();
+  if (other) {
+    other.split(',').map(s => s.trim()).filter(Boolean).forEach(s => { if (!checked.includes(s)) checked.push(s); });
+  }
+  return checked;
+}
+
+function setTrainingCheckboxes(trainings) {
+  document.querySelectorAll('#trainingCheckboxes input').forEach(cb => {
+    cb.checked = trainings.includes(cb.value);
+  });
+  const others = trainings.filter(t => !DEFAULT_TRAININGS.includes(t));
+  document.getElementById('f_trainingOther').value = others.join(', ');
+}
+
+// ========== STATS ==========
+function renderStats() {
+  const total = members.length;
+  const active = members.filter(m => m.position === '활동교인' || m.position === '장로' || m.position === '집사').length;
+  const elders = members.filter(m => m.position === '장로').length;
+  const deacons = members.filter(m => m.position === '집사').length;
+  const inactive = members.filter(m => m.position === '비활동교인').length;
+
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-card"><div class="label">전체 교인</div><div class="value">${total}</div></div>
+    <div class="stat-card"><div class="label">활동 교인</div><div class="value">${active}</div></div>
+    <div class="stat-card"><div class="label">장로</div><div class="value">${elders}</div></div>
+    <div class="stat-card"><div class="label">집사</div><div class="value">${deacons}</div></div>
+    <div class="stat-card"><div class="label">비활동</div><div class="value">${inactive}</div></div>
+  `;
+}
+
+// ========== TABLE ==========
+function getFilteredMembers() {
+  let list = [...members];
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const fp = document.getElementById('filterPosition').value;
+  const fb = document.getElementById('filterBaptism').value;
+  const ft = document.getElementById('filterTraining').value;
+
+  if (q) {
+    list = list.filter(m =>
+      (m.name || '').toLowerCase().includes(q) ||
+      (m.nameEn || '').toLowerCase().includes(q) ||
+      (m.phone || '').includes(q) ||
+      (m.address || '').toLowerCase().includes(q) ||
+      (m.email || '').toLowerCase().includes(q) ||
+      (m.ministry || '').toLowerCase().includes(q)
+    );
+  }
+  if (fp) list = list.filter(m => m.position === fp);
+  if (fb) list = list.filter(m => m.baptism === fb);
+  if (ft) list = list.filter(m => (m.trainings || []).includes(ft));
+
+  // Sort
+  list.sort((a, b) => {
+    let va = a[sortCol] || '';
+    let vb = b[sortCol] || '';
+    if (sortCol === 'age') { va = calcAge(a.dob) || 0; vb = calcAge(b.dob) || 0; }
+    if (sortCol === 'memberYears') { va = a.regDate || ''; vb = b.regDate || ''; }
+    if (typeof va === 'string') va = va.toLowerCase();
+    if (typeof vb === 'string') vb = vb.toLowerCase();
+    if (va < vb) return sortDir === 'asc' ? -1 : 1;
+    if (va > vb) return sortDir === 'asc' ? 1 : -1;
+    return 0;
+  });
+
+  return list;
+}
+
+function renderTable() {
+  const filtered = getFilteredMembers();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+  // Header
+  const visibleCols = ['name', 'phone', 'position', 'baptism', 'regDate', 'memberYears', 'ministry'];
+  const headHTML = visibleCols.map(key => {
+    const col = COLUMNS.find(c => c.key === key);
+    const arrow = sortCol === key ? (sortDir === 'asc' ? '▲' : '▼') : '↕';
+    const sorted = sortCol === key ? ' sorted' : '';
+    return `<th class="${sorted}" onclick="sortTable('${key}')">${col.label} <span class="sort-arrow">${arrow}</span></th>`;
+  }).join('') + '<th style="width:90px">관리</th>';
+  document.getElementById('tableHead').innerHTML = `<tr>${headHTML}</tr>`;
+
+  // Body
+  if (pageItems.length === 0) {
+    document.getElementById('tableBody').innerHTML = `<tr><td colspan="${visibleCols.length + 1}">
+      <div class="empty-state"><div class="icon">📖</div><p>등록된 교인이 없습니다.<br>위의 "교인 등록" 버튼을 클릭하여 새 교인을 등록하세요.</p></div>
+    </td></tr>`;
+  } else {
+    document.getElementById('tableBody').innerHTML = pageItems.map(m => {
+      const posClass = m.position === '비등록 방문자' ? '비등록' : m.position;
+      const cells = visibleCols.map(key => {
+        if (key === 'position') return `<td><span class="tag tag-${posClass}">${m.position}</span></td>`;
+        if (key === 'baptism') return `<td><span class="tag tag-${m.baptism}">${m.baptism}</span></td>`;
+        if (key === 'age') return `<td>${calcAge(m.dob)}</td>`;
+        if (key === 'memberYears') return `<td>${calcMemberYears(m.regDate)}</td>`;
+        if (key === 'regDate') return `<td>${formatDate(m.regDate)}</td>`;
+        return `<td>${m[key] || ''}</td>`;
+      }).join('');
+      return `<tr>
+        ${cells}
+        <td><div class="actions-cell">
+          <button class="btn-icon" title="상세보기" onclick="viewMember('${m.id}')">👁</button>
+          <button class="btn-icon" title="수정" onclick="editMember('${m.id}')">✏️</button>
+          <button class="btn-icon" title="삭제" onclick="deleteMember('${m.id}')">🗑</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Pagination
+  let pagHTML = '';
+  if (totalPages > 1) {
+    pagHTML += `<button ${currentPage===1?'disabled':''} onclick="goPage(${currentPage-1})">◀</button>`;
+    for (let i = 1; i <= totalPages; i++) {
+      if (totalPages > 7 && Math.abs(i - currentPage) > 2 && i !== 1 && i !== totalPages) {
+        if (i === currentPage - 3 || i === currentPage + 3) pagHTML += `<span class="page-info">...</span>`;
+        continue;
+      }
+      pagHTML += `<button class="${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    }
+    pagHTML += `<button ${currentPage===totalPages?'disabled':''} onclick="goPage(${currentPage+1})">▶</button>`;
+  }
+  pagHTML += `<span class="page-info">(총 ${filtered.length}명)</span>`;
+  document.getElementById('pagination').innerHTML = pagHTML;
+
+  renderStats();
+}
+
+function sortTable(col) {
+  if (sortCol === col) {
+    sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+  } else {
+    sortCol = col;
+    sortDir = 'asc';
+  }
+  renderTable();
+}
+
+function goPage(p) { currentPage = p; renderTable(); }
+
+// ========== MODAL ==========
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = '교인 등록';
+  clearForm();
+  document.getElementById('memberModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('memberModal').classList.remove('active');
+  editingId = null;
+}
+
+function clearForm() {
+  ['f_name','f_nameEn','f_dob','f_gender','f_address','f_phone','f_email','f_position','f_baptism','f_regDate','f_family','f_ministry','f_trainingOther','f_notes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  document.querySelectorAll('#trainingCheckboxes input').forEach(cb => cb.checked = false);
+}
+
+function populateForm(m) {
+  document.getElementById('f_name').value = m.name || '';
+  document.getElementById('f_nameEn').value = m.nameEn || '';
+  document.getElementById('f_dob').value = m.dob || '';
+  document.getElementById('f_gender').value = m.gender || '';
+  document.getElementById('f_address').value = m.address || '';
+  document.getElementById('f_phone').value = m.phone || '';
+  document.getElementById('f_email').value = m.email || '';
+  document.getElementById('f_position').value = m.position || '활동교인';
+  document.getElementById('f_baptism').value = m.baptism || '무';
+  document.getElementById('f_regDate').value = m.regDate || '';
+  document.getElementById('f_family').value = m.family || '';
+  document.getElementById('f_ministry').value = m.ministry || '';
+  document.getElementById('f_notes').value = m.notes || '';
+  setTrainingCheckboxes(m.trainings || []);
+}
+
+function saveMember() {
+  const name = document.getElementById('f_name').value.trim();
+  if (!name) { showToast('이름을 입력해 주세요.'); return; }
+
+  const data = {
+    id: editingId || generateId(),
+    name,
+    nameEn: document.getElementById('f_nameEn').value.trim(),
+    dob: document.getElementById('f_dob').value,
+    gender: document.getElementById('f_gender').value,
+    address: document.getElementById('f_address').value.trim(),
+    phone: document.getElementById('f_phone').value.trim(),
+    email: document.getElementById('f_email').value.trim(),
+    position: document.getElementById('f_position').value,
+    baptism: document.getElementById('f_baptism').value,
+    regDate: document.getElementById('f_regDate').value,
+    family: document.getElementById('f_family').value.trim(),
+    ministry: document.getElementById('f_ministry').value.trim(),
+    trainings: getSelectedTrainings(),
+    notes: document.getElementById('f_notes').value.trim(),
+  };
+
+  if (editingId) {
+    const idx = members.findIndex(m => m.id === editingId);
+    if (idx >= 0) members[idx] = data;
+    showToast('교인 정보가 수정되었습니다.');
+  } else {
+    members.push(data);
+    showToast('새 교인이 등록되었습니다.');
+  }
+
+  saveData();
+  closeModal();
+  renderTable();
+}
+
+function editMember(id) {
+  const m = members.find(m => m.id === id);
+  if (!m) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = '교인 정보 수정';
+  populateForm(m);
+  document.getElementById('memberModal').classList.add('active');
+}
+
+function deleteMember(id) {
+  const m = members.find(m => m.id === id);
+  if (!m) return;
+  if (!confirm(`"${m.name}" 교인 정보를 삭제하시겠습니까?`)) return;
+  members = members.filter(m => m.id !== id);
+  saveData();
+  renderTable();
+  showToast('교인 정보가 삭제되었습니다.');
+}
+
+// ========== DETAIL VIEW ==========
+function viewMember(id) {
+  const m = members.find(m => m.id === id);
+  if (!m) return;
+  document.getElementById('detailTitle').textContent = `${m.name} 교인 정보`;
+  const age = calcAge(m.dob);
+  const years = calcMemberYears(m.regDate);
+  document.getElementById('detailBody').innerHTML = `
+    <div class="form-grid" style="gap:12px;">
+      <div class="form-group"><label>이름</label><div>${m.name}</div></div>
+      <div class="form-group"><label>영문이름</label><div>${m.nameEn || '-'}</div></div>
+      <div class="form-group"><label>생년월일</label><div>${m.dob || '-'} ${age ? `(만 ${age}세)` : ''}</div></div>
+      <div class="form-group"><label>성별</label><div>${m.gender || '-'}</div></div>
+      <div class="form-group full"><label>주소</label><div>${m.address || '-'}</div></div>
+      <div class="form-group"><label>전화번호</label><div>${m.phone || '-'}</div></div>
+      <div class="form-group"><label>이메일</label><div>${m.email || '-'}</div></div>
+      <div class="form-group"><label>직분</label><div><span class="tag tag-${m.position==='비등록 방문자'?'비등록':m.position}">${m.position}</span></div></div>
+      <div class="form-group"><label>세례구분</label><div><span class="tag tag-${m.baptism}">${m.baptism}</span></div></div>
+      <div class="form-group"><label>등록일</label><div>${m.regDate || '-'} ${years ? `(${years})` : ''}</div></div>
+      <div class="form-group full"><label>가족관계</label><div>${m.family || '-'}</div></div>
+      <div class="form-group full"><label>사역분야</label><div>${m.ministry || '-'}</div></div>
+      <div class="form-group full"><label>훈련수료</label><div>${(m.trainings||[]).length ? m.trainings.map(t=>`<span class="tag" style="margin:2px">${t}</span>`).join(' ') : '-'}</div></div>
+      <div class="form-group full"><label>비고</label><div>${m.notes || '-'}</div></div>
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('active');
+}
+
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('active');
+}
+
+// ========== DIRECTORY ==========
+function openDirectoryModal() {
+  const container = document.getElementById('dirColumns');
+  container.innerHTML = COLUMNS.map(c =>
+    `<label class="checkbox-item"><input type="checkbox" value="${c.key}" ${['name','phone','email','address'].includes(c.key)?'checked':''}> ${c.label}</label>`
+  ).join('');
+  document.getElementById('directoryModal').classList.add('active');
+}
+
+function closeDirectoryModal() {
+  document.getElementById('directoryModal').classList.remove('active');
+}
+
+function printDirectory() {
+  const selected = [...document.querySelectorAll('#dirColumns input:checked')].map(c => c.value);
+  if (selected.length === 0) { showToast('출력할 항목을 선택하세요.'); return; }
+
+  const filtered = getFilteredMembers();
+  const cols = COLUMNS.filter(c => selected.includes(c.key));
+
+  let html = `<h2>유니티 장로교회 교적부</h2>
+    <p style="text-align:center;font-size:12px;color:#666;margin-bottom:12px;">출력일: ${new Date().toLocaleDateString('ko-KR')} | 총 ${filtered.length}명</p>
+    <table><thead><tr>${cols.map(c=>`<th>${c.label}</th>`).join('')}</tr></thead><tbody>`;
+
+  filtered.forEach(m => {
+    html += '<tr>';
+    cols.forEach(c => {
+      let val = '';
+      if (c.key === 'age') val = calcAge(m.dob);
+      else if (c.key === 'memberYears') val = calcMemberYears(m.regDate);
+      else if (c.key === 'trainings') val = (m.trainings || []).join(', ');
+      else val = m[c.key] || '';
+      html += `<td>${val}</td>`;
+    });
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('printArea').innerHTML = html;
+  closeDirectoryModal();
+  setTimeout(() => window.print(), 300);
+}
+
+// ========== IMPORT/EXPORT ==========
+function exportData() {
+  const json = JSON.stringify(members, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `unity_church_members_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('데이터가 내보내기되었습니다.');
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('Invalid format');
+      const mode = confirm(`${data.length}명의 교인 데이터를 가져옵니다.\n\n"확인" → 기존 데이터를 모두 지우고 덮어쓰기\n"취소" → 기존 데이터에 추가`);
+      if (mode) {
+        // Overwrite
+        members = data.map(m => ({ ...m, id: m.id || generateId() }));
+        saveData();
+        renderTable();
+        showToast(`${data.length}명의 데이터로 덮어쓰기 완료.`);
+      } else {
+        // Merge
+        data.forEach(m => {
+          if (!m.id) m.id = generateId();
+          if (!members.find(ex => ex.id === m.id)) members.push(m);
+        });
+        saveData();
+        renderTable();
+        showToast(`${data.length}명의 데이터를 추가했습니다.`);
+      }
+    } catch (err) {
+      showToast('파일 형식이 올바르지 않습니다.');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ========== CHURCH DATA ==========
+const CHURCH_DATA = [
+  {
+    "id": "19d493f3160c7e9a",
+    "name": "강영우",
+    "nameEn": "Youngwoo Kang",
+    "dob": "",
+    "gender": "",
+    "address": "1333 Sunset Blvd, Flint, MI 48507",
+    "phone": "810-493-2754",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-박숙희(Sukhee Park)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160e9684",
+    "name": "박숙희",
+    "nameEn": "Sukhee Park",
+    "dob": "",
+    "gender": "",
+    "address": "1333 Sunset Blvd, Flint, MI 48507",
+    "phone": "517-927-8013",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-강영우(Youngwoo Kang)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316080eb",
+    "name": "이명자",
+    "nameEn": "Myong Kent",
+    "dob": "",
+    "gender": "여",
+    "address": "8489 S. Linden Road, Swartzcreek, MI 48473",
+    "phone": "810-730-4579",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-Butch Kent",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160ff99e",
+    "name": "Butch Kent",
+    "nameEn": "Butch Kent",
+    "dob": "",
+    "gender": "남",
+    "address": "8489 S. Linden Road, Swartzcreek, MI 48473",
+    "phone": "810-655-6916",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-이명자(Myong Kent)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160c6249",
+    "name": "강황금",
+    "nameEn": "Hwang Davis",
+    "dob": "",
+    "gender": "여",
+    "address": "2155 Penny Royal Place, Davison, MI 48423",
+    "phone": "810-423-9765",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160ebce2",
+    "name": "김인자",
+    "nameEn": "Incha Trotter",
+    "dob": "",
+    "gender": "여",
+    "address": "8468 E Lippincott Blvd, Davison, MI 48423",
+    "phone": "810-845-6685",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31609ccd9",
+    "name": "최인선",
+    "nameEn": "Insun Choe",
+    "dob": "",
+    "gender": "여",
+    "address": "4436 Beecher Rd, Flint, MI 48532",
+    "phone": "810-733-0290",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": "Willowbrook Manor"
+  },
+  {
+    "id": "19d493f3160a3ca3",
+    "name": "권보덕",
+    "nameEn": "Poduk O'Neil",
+    "dob": "",
+    "gender": "여",
+    "address": "1319 Westwood Ct. Flint, MI 48507",
+    "phone": "810-636-6182",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31604dd48",
+    "name": "Janet Schneberger",
+    "nameEn": "Janet Schneberger",
+    "dob": "",
+    "gender": "여",
+    "address": "714 Bryan Place Apt#2, Flint, MI 48503",
+    "phone": "858-414-9075",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160eb1d7",
+    "name": "김학숙",
+    "nameEn": "Haksook Mcqueen",
+    "dob": "",
+    "gender": "여",
+    "address": "1755 W Union Street, Auburn, MI",
+    "phone": "",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31605bd6b",
+    "name": "김재철",
+    "nameEn": "Jae C. Kim",
+    "dob": "",
+    "gender": "",
+    "address": "5506 Territorial Road, GB, MI 48439",
+    "phone": "810-569-0496",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-김규숙(Kyu Kim)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160fea52",
+    "name": "김규숙",
+    "nameEn": "Kyu Kim",
+    "dob": "",
+    "gender": "",
+    "address": "5506 Territorial Road, GB, MI 48439",
+    "phone": "810-569-0495",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-김재철(Jae C. Kim)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31604cc16",
+    "name": "김아이크",
+    "nameEn": "Ike Kim",
+    "dob": "",
+    "gender": "",
+    "address": "5506 Territorial Road, GB, MI 48439",
+    "phone": "810-428-8350",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-이남희(Namhee Lee)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160f3f22",
+    "name": "이남희",
+    "nameEn": "Namhee Lee",
+    "dob": "",
+    "gender": "",
+    "address": "5506 Territorial Road, GB, MI 48439",
+    "phone": "810-624-0900",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-김아이크(Ike Kim)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31606a7c0",
+    "name": "박수미",
+    "nameEn": "Sue Aldridge",
+    "dob": "",
+    "gender": "여",
+    "address": "727 Morningside Dr. GB, MI 48439",
+    "phone": "810-841-6668",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": "269-271-7762(추가번호)"
+  },
+  {
+    "id": "19d493f316057cc5",
+    "name": "노옥순",
+    "nameEn": "Oak Sun Noh",
+    "dob": "",
+    "gender": "여",
+    "address": "2474 Bingham Road, Clio, MI 48420",
+    "phone": "810-322-0367",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160ae4bf",
+    "name": "김순옥",
+    "nameEn": "Soonok Kim",
+    "dob": "",
+    "gender": "여",
+    "address": "1880 Coolidge Ave., Saginaw, MI 48638",
+    "phone": "810-259-0478",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160ebecc",
+    "name": "이순봉",
+    "nameEn": "Sun Griffin",
+    "dob": "",
+    "gender": "여",
+    "address": "2496 Mt. Morris Rd, Mt. Morris, MI 48458",
+    "phone": "810-293-6920",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160ea020",
+    "name": "신영란",
+    "nameEn": "Young Ran Shin",
+    "dob": "",
+    "gender": "여",
+    "address": "4172 Hickory Ln, Swartz Creek, MI 48473",
+    "phone": "810-610-1754",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "자녀-신진수(Alex), 신대수(Richard), 신존(John)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160c73d4",
+    "name": "신진수",
+    "nameEn": "Jinsu Alex Shin",
+    "dob": "",
+    "gender": "남",
+    "address": "4172 Hickory Ln, Swartz Creek, MI 48473",
+    "phone": "810-835-8601",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "어머니-신영란",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160e618b",
+    "name": "신대수",
+    "nameEn": "Richard Dae Sue Shin",
+    "dob": "",
+    "gender": "남",
+    "address": "4172 Hickory Ln, Swartz Creek, MI 48473",
+    "phone": "810-259-8851",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "어머니-신영란",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31609e99e",
+    "name": "신존",
+    "nameEn": "John Jocob Shin",
+    "dob": "",
+    "gender": "남",
+    "address": "4172 Hickory Ln, Swartz Creek, MI 48473",
+    "phone": "810-259-8845",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "어머니-신영란",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160f015a",
+    "name": "최순애",
+    "nameEn": "Sueh Apsey",
+    "dob": "",
+    "gender": "여",
+    "address": "530 Hampton St. Owosso, MI 48867",
+    "phone": "989-251-3411",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "자녀-Becky, Dawson Apsey, Dustin Apsey, Daniel Apsey",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160bf9ba",
+    "name": "문학배",
+    "nameEn": "Hakbae Moon",
+    "dob": "",
+    "gender": "남",
+    "address": "8415 Misty CT, GB, MI 48439",
+    "phone": "256-282-6626",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-박선희, 자녀-문지현, 문성현",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160c733",
+    "name": "박선희",
+    "nameEn": "Sunhee Park",
+    "dob": "",
+    "gender": "여",
+    "address": "8415 Misty CT, GB, MI 48439",
+    "phone": "423-316-4782",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-문학배, 자녀-문지현, 문성현",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160d4ab",
+    "name": "문지현",
+    "nameEn": "Jihyeon Moon",
+    "dob": "",
+    "gender": "",
+    "address": "8415 Misty CT, GB, MI 48439",
+    "phone": "256-770-1351",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "부모-문학배, 박선희",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160632c4",
+    "name": "문성현",
+    "nameEn": "Sunghyeon Moon",
+    "dob": "",
+    "gender": "",
+    "address": "8415 Misty CT, GB, MI 48439",
+    "phone": "248-653-2954",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "부모-문학배, 박선희",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160e646e",
+    "name": "강태균",
+    "nameEn": "Tai Kang",
+    "dob": "",
+    "gender": "",
+    "address": "9395 Burning Tree Dr. GB, MI 48439",
+    "phone": "810-610-4058",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-강원숙(Wonsook Kang)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31603a16a",
+    "name": "강원숙",
+    "nameEn": "Wonsook Kang",
+    "dob": "",
+    "gender": "",
+    "address": "9395 Burning Tree Dr. GB, MI 48439",
+    "phone": "810-610-4060",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-강태균(Tai Kang)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160cb80c",
+    "name": "John Wolverton",
+    "nameEn": "John Wolverton",
+    "dob": "",
+    "gender": "",
+    "address": "6000 Byron Rd. Corunna, MI 48817",
+    "phone": "810-347-2285",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-정희자(Julie Wolverton)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31609a691",
+    "name": "정희자",
+    "nameEn": "Julie Wolverton",
+    "dob": "",
+    "gender": "",
+    "address": "6000 Byron Rd. Corunna, MI 48817",
+    "phone": "810-347-3119",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-John Wolverton(John Wolverton)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31608381a",
+    "name": "강옥균",
+    "nameEn": "Ok Kyun Kang",
+    "dob": "",
+    "gender": "여",
+    "address": "8511 Hidden Forest Ct, GB, MI 48439",
+    "phone": "810-397-2319",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31601b7bf",
+    "name": "강기자",
+    "nameEn": "Kee Ja Kang",
+    "dob": "",
+    "gender": "여",
+    "address": "8511 Hidden Forest Ct, GB, MI 48439",
+    "phone": "810-449-3837",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160f3b26",
+    "name": "곽동헌",
+    "nameEn": "D.H. Kwag",
+    "dob": "",
+    "gender": "",
+    "address": "1374 Hidden Wood CT, GB, MI 48439",
+    "phone": "810-341-4109",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-곽향자(Hyang Ja Kwag)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160bcfff",
+    "name": "곽향자",
+    "nameEn": "Hyang Ja Kwag",
+    "dob": "",
+    "gender": "",
+    "address": "1374 Hidden Wood CT, GB, MI 48439",
+    "phone": "810-252-5209",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-곽동헌(D.H. Kwag)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316054d8f",
+    "name": "최형복",
+    "nameEn": "Hyong Choe",
+    "dob": "",
+    "gender": "",
+    "address": "2285 Hidden Forest Dr. GB, MI 48439",
+    "phone": "810-252-2118",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-최성자(Songja Choe)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316098a09",
+    "name": "최성자",
+    "nameEn": "Songja Choe",
+    "dob": "",
+    "gender": "",
+    "address": "2285 Hidden Forest Dr. GB, MI 48439",
+    "phone": "810-252-9213",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-최형복(Hyong Choe)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31603977",
+    "name": "박미경",
+    "nameEn": "Mikyong Brown",
+    "dob": "",
+    "gender": "여",
+    "address": "1203 Ramsgate Rd. Apt 7, Flint MI 48532",
+    "phone": "810-347-4865",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31602e5b5",
+    "name": "김경옥",
+    "nameEn": "Kyong Ok Julian",
+    "dob": "",
+    "gender": "여",
+    "address": "1616 Verner Road, Lapeer, MI 48446",
+    "phone": "810-240-5035",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31604b1d8",
+    "name": "최학숙",
+    "nameEn": "Suki Thompson",
+    "dob": "",
+    "gender": "여",
+    "address": "7501 Lions Gateway, Davison, MI 48423",
+    "phone": "810-449-4345",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316063db5",
+    "name": "김재일",
+    "nameEn": "Jay Kim",
+    "dob": "",
+    "gender": "",
+    "address": "428 S Saginaw ST., Flint, MI 48502",
+    "phone": "810-877-1691",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-김상옥(Sang Ok Kim)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316062476",
+    "name": "김상옥",
+    "nameEn": "Sang Ok Kim",
+    "dob": "",
+    "gender": "",
+    "address": "428 S Saginaw ST., Flint, MI 48502",
+    "phone": "810-232-6010",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-김재일(Jay Kim)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316023f25",
+    "name": "황수영",
+    "nameEn": "Soo Y Hwang",
+    "dob": "",
+    "gender": "",
+    "address": "1667 Royal Birkdale, Oxford, MI 48371",
+    "phone": "989-350-5600",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-황혜옥(Hye Ok Hwang)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316043475",
+    "name": "황혜옥",
+    "nameEn": "Hye Ok Hwang",
+    "dob": "",
+    "gender": "",
+    "address": "1667 Royal Birkdale, Oxford, MI 48371",
+    "phone": "989-350-3777",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-황수영(Soo Y Hwang)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160acc35",
+    "name": "유금자",
+    "nameEn": "Keum Ja Yu",
+    "dob": "",
+    "gender": "여",
+    "address": "6355 Kings Court, Flushing, MI 48433",
+    "phone": "810-875-8891",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316029eb2",
+    "name": "김정미",
+    "nameEn": "Mrs. Gardner",
+    "dob": "",
+    "gender": "여",
+    "address": "15156 S. Linden Rd., Linden, MI 48451",
+    "phone": "810-423-4838",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160fa3da",
+    "name": "백금숙",
+    "nameEn": "Kaye Davis",
+    "dob": "",
+    "gender": "여",
+    "address": "3076 Easton Dr. Hephzibah, GA 30815",
+    "phone": "218-460-8060",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160c525e",
+    "name": "김춘자",
+    "nameEn": "Chun Pollard",
+    "dob": "",
+    "gender": "여",
+    "address": "5088 Mill Wheel Dr. GBT, MI 48439",
+    "phone": "810-322-8170",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f316016390",
+    "name": "신영예",
+    "nameEn": "Young Ye Saddlemire",
+    "dob": "",
+    "gender": "여",
+    "address": "1298 Brenner Pass, Clio, MI 48420",
+    "phone": "810-429-5147",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160e0137",
+    "name": "박삼용",
+    "nameEn": "Sam Park",
+    "dob": "",
+    "gender": "",
+    "address": "696 Morningside Dr. GB, MI 48439",
+    "phone": "810-423-6923",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-박광선(Kwang S. Park)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160dc4c5",
+    "name": "박광선",
+    "nameEn": "Kwang S. Park",
+    "dob": "",
+    "gender": "",
+    "address": "696 Morningside Dr. GB, MI 48439",
+    "phone": "810-275-8193",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-박삼용(Sam Park)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160c197f",
+    "name": "김지영",
+    "nameEn": "Ji Young Kim",
+    "dob": "",
+    "gender": "여",
+    "address": "5436 Aspen Circle, GB, MI 48439",
+    "phone": "810-908-1179",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "자녀-양미아(Mia Yang), 양밀리(Milee Yang)",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f3160a3697",
+    "name": "이수빈",
+    "nameEn": "Subin Lee",
+    "dob": "",
+    "gender": "",
+    "address": "2798 W North Union Rd #56, Perry Creek Townhomes, Midland, MI 48642",
+    "phone": "810-597-7532",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  },
+  {
+    "id": "19d493f31606a18f",
+    "name": "이남길",
+    "nameEn": "Nam Dittman",
+    "dob": "",
+    "gender": "여",
+    "address": "5603 Maple Park Dr. Flint, MI 48507",
+    "phone": "810-449-8584",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "배우자-Chris Dittman",
+    "ministry": "",
+    "trainings": [],
+    "notes": "Chris Dittman: 810-449-8265"
+  },
+  {
+    "id": "19d493f3160421b6",
+    "name": "윤여야",
+    "nameEn": "Yeo Ya Yoon",
+    "dob": "",
+    "gender": "여",
+    "address": "1884 Colonial Village Way #3, Waterford Twp, MI 48328",
+    "phone": "810-931-4233",
+    "email": "",
+    "position": "활동교인",
+    "baptism": "무",
+    "regDate": "",
+    "family": "",
+    "ministry": "",
+    "trainings": [],
+    "notes": ""
+  }
+];
+
+function loadDemoData() {
+  if (members.length > 0) return;
+  members = CHURCH_DATA.map(m => ({ ...m, id: m.id || generateId() }));
+  saveData();
+}
+
+// Init
+loadDemoData();
+init();
+</script>
+</body>
+</html>
